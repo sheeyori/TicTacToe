@@ -1,0 +1,32 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
+    <androidx.constraintlayout.widget.Guideline android:id="@+id/game_split" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="vertical" app:layout_constraintGuide_percent="0.45" />
+    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp" android:layout_marginEnd="16dp"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/game_split"
+    android:scrollbars="vertical"
+    android:fadeScrollbars="false"
+    android:scrollbarSize="3dp"
+    android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
+    android:scrollbarStyle="insideOverlay"
+    android:verticalScrollbarPosition="right"
+    android:overScrollMode="ifContentScrolls">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/difficulty" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Ohae.Body"  android:fontFamily="@font/nunito" />
+            <com.example.ohae.ui.GameStatusView android:id="@+id/turn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall" android:textStyle="bold" android:accessibilityLiveRegion="polite"  android:fontFamily="@font/nunito" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:id="@+id/player_x" android:text="@string/you" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"  android:fontFamily="@font/nunito_semibold"  android:textSize="20sp" android:gravity="center" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:id="@+id/player_o" android:text="@string/bot" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"  android:fontFamily="@font/nunito_semibold"  android:textSize="20sp" android:gravity="center" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/board_hint" android:textAppearance="@style/Ohae.Body"  android:fontFamily="@font/nunito" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/restart" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp"
+                android:layout_marginTop="12dp" android:text="@string/new_game" app:cornerRadius="18dp"  android:textSize="@dimen/action_button_text_size"  android:fontFamily="@font/nunito_semibold" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <GridLayout android:id="@+id/board" android:layout_width="0dp" android:layout_height="0dp" android:rowCount="3" android:columnCount="3"
+        app:layout_constraintDimensionRatio="1:1" app:layout_constraintWidth_max="400dp" app:layout_constraintHeight_max="400dp"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/game_split" app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,26 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Ohae.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+    android:clickable="true" android:focusable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/match_outcome" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textSize="24sp" android:fontFamily="@font/nunito_bold"
+                android:textColor="@color/on_surface" />
+            <ImageButton android:id="@+id/history_delete" android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
+                android:src="@drawable/ic_delete" android:contentDescription="@string/delete_match"
+                app:tint="@color/on_surface_variant" />
+        </LinearLayout>
+        <TextView android:id="@+id/match_difficulty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textAppearance="@style/Ohae.Body" android:textSize="18sp" android:fontFamily="@font/nunito" />
+        <TextView android:id="@+id/match_date" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textAppearance="@style/Ohae.Body" android:textSize="18sp" android:fontFamily="@font/nunito" />
+        <TextView android:id="@+id/match_moves" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/Ohae.Body" android:textSize="18sp" android:fontFamily="@font/nunito" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="@string/view_match" android:textColor="@color/primary"
+            android:textSize="18sp" android:fontFamily="@font/nunito_semibold" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
